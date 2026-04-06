@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <meta http-equiv="refresh" content="5">  
+</head>
+<body>
+
+    <h1>📊 Centralized Dashboard</h1>
+
+    <h3>Total Orders: {{ total_orders }}</h3>
+    <h3>Total Quantity Sold: {{ total_quantity }}</h3>
+    <h3>Most Ordered Coffee: {{ most_common }}</h3>
+
+    <hr>
+
+    <h2>All Orders</h2>
+
+    {% for o in orders %}
+        <p>
+            {{ o.customer_name }} - {{ o.coffee_type }} - {{ o.quantity }}
+            <a href="/delete/{{ o.id }}/">Delete</a>
+        </p>
+    {% empty %}
+        <p>No orders yet</p>
+    {% endfor %}
+
+    <br>
+    <a href="/">⬅ Back Home</a>
+
+</body>
+</html>
