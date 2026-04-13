@@ -12,7 +12,7 @@ SECRET_KEY = 'django-secret-key'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['13.63.222.25']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
