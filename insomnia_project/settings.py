@@ -1,12 +1,18 @@
 from pathlib import Path
 
+import pymysql
+pymysql.install_as_MySQLdb()
+
+import MySQLdb
+MySQLdb.version_info = (2, 2, 1, "final", 0)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-secret-key'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -53,8 +59,12 @@ WSGI_APPLICATION = 'insomnia_project.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'insomnia_db',
+        'USER': 'admin',
+        'PASSWORD': 'Murugan20',
+        'HOST': 'insomnia-db.c5mmaiwswdoq.eu-north-1.rds.amazonaws.com',
+        'PORT': '3306',
     }
 }
 

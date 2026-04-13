@@ -1,23 +1,53 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Order Coffee</title>
-</head>
-<body>
-    <h1>🛒 Order Coffee</h1>
+{% extends 'base.html' %}
 
-    <form method="post">
-        {% csrf_token %}
-        <input name="name" placeholder="Your Name"><br><br>
+{% block content %}
 
-        <input name="coffee" placeholder="Coffee Type"><br><br>
+<div class="d-flex justify-content-center mt-5">
+    <div class="card p-4 shadow" style="width:400px;">
 
-        <input name="quantity" type="number" placeholder="Quantity"><br><br>
+        <h3 class="text-center">🧾 Checkout</h3>
+        {% if success %}
+<div class="alert alert-success text-center">
+    ✅ Order Placed Successfully!
+</div>
+{% endif %}
 
-        <button type="submit">Place Order</button>
-    </form>
 
-    <br>
-    <a href="/">⬅ Back Home</a>
-</body>
-</html>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <!-- 1️⃣ NAME -->
+    <input name="name" class="form-control mb-2" placeholder="Name" required>
+
+    <!-- 2️⃣ CART ITEMS -->
+    {% if cart %}
+    <h6 class="mt-2">🛒 Your Cart Items</h6>
+    <ul class="list-group mb-3">
+        {% for item, qty in cart.items %}
+        <li class="list-group-item d-flex justify-content-between">
+            <span>{{ item }}</span>
+            <span>x{{ qty }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <!-- 3️⃣ BRANCH -->
+    <select name="branch" class="form-control mb-3" required>
+        <option value="">Select Branch</option>
+        <option>Dublin</option>
+        <option>Cork</option>
+        <option>Galway</option>
+        <option>Limerick</option>
+    </select>
+
+    <!-- ❌ REMOVE QUANTITY FIELD -->
+
+    <button class="btn btn-danger w-100">Place Order 🚀</button>
+</form>
+
+</div>
+</div>
+
+{% endblock %}

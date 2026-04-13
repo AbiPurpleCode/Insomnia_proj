@@ -1,33 +1,115 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Admin Dashboard</title>
+{% extends 'base.html' %}
 
-    <meta http-equiv="refresh" content="5">  
-</head>
-<body>
+{% block content %}
 
-    <h1>📊 Centralized Dashboard</h1>
+<h2 class="mb-4">📊 Dashboard</h2>
 
-    <h3>Total Orders: {{ total_orders }}</h3>
-    <h3>Total Quantity Sold: {{ total_quantity }}</h3>
-    <h3>Most Ordered Coffee: {{ most_common }}</h3>
+<div class="row text-center mb-4">
+    <div class="col">
+        <div class="card p-3 shadow">
+            <h5>Total Orders</h5>
+            <h3>{{ total_orders }}</h3>
+        </div>
+    </div>
 
-    <hr>
+    <div class="col">
+        <div class="card p-3 shadow">
+            <h5>Total Quantity</h5>
+            <h3>{{ total_quantity }}</h3>
+        </div>
+    </div>
 
-    <h2>All Orders</h2>
+    <div class="col">
+        <div class="card p-3 shadow">
+            <h5>Most Ordered</h5>
+            <h3>{{ most_ordered }}</h3>
+        </div>
+    </div>
+</div>
 
-    {% for o in orders %}
-        <p>
-            {{ o.customer_name }} - {{ o.coffee_type }} - {{ o.quantity }}
-            <a href="/delete/{{ o.id }}/">Delete</a>
-        </p>
+<h4>Orders</h4>
+
+<ul class="list-group">
+    {% for order in orders %}
+   <li class="list-group-item d-flex justify-content-between">
+
+    <div>
+        {{ order.customer_name }} - {{ order.coffee_type }} - {{ order.quantity }} - {{ order.branch }} 
+        | Status: <b>{{ order.status }}</b>
+    </div>
+
+    <div>
+        <form method="POST" action="/update-status/{{ order.id }}/" style="display:inline;">
+            {% csrf_token %}
+            <select name="status">
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">Update</button>
+        </form>
+
+        <a href="/delete/{{ order.id }}/" class="text-danger ms-2">Delete</a>
+    </div>
+
+</li>
     {% empty %}
-        <p>No orders yet</p>
+    <li class="list-group-item">No orders yet</li>
     {% endfor %}
+</ul>
 
-    <br>
-    <a href="/">⬅ Back Home</a>
+<!-- 🔥 NEW ANALYTICS ADDED BELOW (ONLY THIS PART NEW) -->
 
-</body>
-</html>
+<h4 class="mt-4">📍 Branch Analytics</h4>
+<ul class="list-group mb-3">
+    {% for b in branch_data %}
+    <li class="list-group-item">
+        {{ b.branch }} - {{ b.total }}
+    </li>
+    {% endfor %}
+</ul>
+
+<h4>☕ Coffee Analytics</h4>
+<ul class="list-group">
+    {% for c in coffee_data %}
+    <li class="list-group-item">
+        {{ c.coffee_type }} - {{ c.total }}
+    </li>
+    {% endfor %}
+</ul>
+<!-- 🔥 ADD HERE (STEP 1: Chart box) -->
+<canvas id="coffeeChart" width="400" height="200"></canvas>
+
+<!-- 🔥 ADD HERE (STEP 2: Chart.js CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 🔥 ADD HERE (STEP 3: Chart script) -->
+<script>
+    const labels = [
+        {% for c in coffee_data %}
+            "{{ c.coffee_type }}",
+        {% endfor %}
+    ];
+
+    const data = [
+        {% for c in coffee_data %}
+            {{ c.total }},
+        {% endfor %}
+    ];
+
+    const ctx = document.getElementById('coffeeChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Coffee Sales',
+                data: data,
+            }]
+        }
+    });
+</script>
+
+{% endblock %}
+

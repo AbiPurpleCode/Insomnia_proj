@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Menu</title>
-</head>
-<body>
-    <h1>☕ Coffee Menu</h1>
+{% extends 'base.html' %}
 
-    <ul>
-        <li>Espresso</li>
-        <li>Latte</li>
-        <li>Cappuccino</li>
-        <li>Mocha</li>
-    </ul>
+{% block content %}
 
-    <a href="/">⬅ Back Home</a>
-</body>
-</html>
+<h2 class="mb-4">☕ Coffee Menu</h2>
+
+<div class="row">
+
+{% for coffee in coffees %}
+<div class="col-md-4 mb-4">
+
+    <div class="card p-3 shadow text-center">
+
+        <img src="{{ coffee.image }}" class="img-fluid rounded mb-2" style="height:200px; width:100%; object-fit:cover;">
+
+        <h5>{{ coffee.name }}</h5>
+        <p class="text-muted">€ {{ coffee.price }}</p>
+
+        <!-- ADD TO CART -->
+        <form method="post" action="/add-to-cart/">
+            {% csrf_token %}
+            <input type="hidden" name="coffee" value="{{ coffee.name }}">
+            <button type="submit" class="btn btn-success w-100">
+                Add to Cart 🛒
+            </button>
+        </form>
+
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}
